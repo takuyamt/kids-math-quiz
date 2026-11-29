@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap');
+
+:root {
+  --primary-color: #FF6B6B;
+  --primary-dark: #E04F4F;
+  --secondary-color: #2EB8AF;
+  --secondary-dark: #21968E;
+  --accent-color: #FFE66D;
+  --text-color: #292f36;
+  --muted-text: #555c65;
+  --bg-color: #f7fff7;
+  --correct-color: #4CAF50;
+  --wrong-color: #FF5252;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  padding: 0.75rem 0;
+}
+
+#root {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
