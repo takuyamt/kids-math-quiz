@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { playCorrect, playWrong } from '../utils/sound';
 
-const QuizScreen = ({ problem, currentNumber, totalQuestions, onAnswer, onQuit }) => {
+const QuizScreen = ({ problem, currentNumber, totalQuestions, t, onAnswer, onQuit }) => {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
@@ -53,18 +53,18 @@ const QuizScreen = ({ problem, currentNumber, totalQuestions, onAnswer, onQuit }
         className="quit-btn"
         onClick={() => setConfirmingQuit(true)}
       >
-        やめる
+        {t.quit}
       </button>
 
       {confirmingQuit && (
-        <div className="quit-confirm" role="alertdialog" aria-label="やめる かくにん">
-          <span>ほんとうに やめる？</span>
+        <div className="quit-confirm" role="alertdialog" aria-label={t.quitConfirmAria}>
+          <span>{t.quitConfirmText}</span>
           <div className="quit-confirm-actions">
             <button type="button" className="quit-confirm-yes" onClick={handleConfirmQuit}>
-              はい、やめる
+              {t.quitConfirmYes}
             </button>
             <button type="button" className="quit-confirm-no" onClick={() => setConfirmingQuit(false)}>
-              つづける
+              {t.quitConfirmNo}
             </button>
           </div>
         </div>
@@ -72,7 +72,7 @@ const QuizScreen = ({ problem, currentNumber, totalQuestions, onAnswer, onQuit }
 
       <div className="quiz-progress">
         <div className="progress-text">
-          {currentNumber} / {totalQuestions} もんめ
+          {t.progressText(currentNumber, totalQuestions)}
         </div>
         <div
           className="progress-bar"
@@ -80,13 +80,13 @@ const QuizScreen = ({ problem, currentNumber, totalQuestions, onAnswer, onQuit }
           aria-valuenow={currentNumber}
           aria-valuemin={1}
           aria-valuemax={totalQuestions}
-          aria-label="しんちょく"
+          aria-label={t.progressAria}
         >
           <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
         </div>
       </div>
 
-      <div className="problem-display" aria-label={`${problem.num1} ${problem.operator} ${problem.num2} は？`}>
+      <div className="problem-display" aria-label={t.problemAria(problem.num1, problem.operator, problem.num2)}>
         <span className="number">{problem.num1}</span>
         <span className="operator">{problem.operator}</span>
         <span className="number">{problem.num2}</span>
@@ -111,7 +111,7 @@ const QuizScreen = ({ problem, currentNumber, totalQuestions, onAnswer, onQuit }
       </div>
 
       <div className="sr-only" aria-live="polite">
-        {showFeedback && (isCorrect ? 'せいかい！' : `ざんねん、こたえは ${problem.answer} です。`)}
+        {showFeedback && (isCorrect ? t.feedbackCorrect : t.feedbackWrong(problem.answer))}
       </div>
 
       {showFeedback && (

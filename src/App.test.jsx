@@ -1,7 +1,8 @@
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import App from './App';
 import * as mathGenerator from './utils/mathGenerator';
+import { onRequestGet } from '../functions/api/locale';
 
 const MOCK_QUIZ = [
   { num1: 2, num2: 3, answer: 5, operator: '+', options: [4, 5, 6] },
@@ -97,5 +98,80 @@ describe('App Component', () => {
     });
     expect(screen.getByText('モードをえらんでね！')).toBeDefined();
     expect(screen.queryByRole('heading', { name: 'けっか はっぴょう！' })).toBeNull();
+  });
+
+  it('英語表示に切り替えられ、全画面が英語になり設定も保持される', () => {
+    vi.useFakeTimers();
+    vi.spyOn(mathGenerator, 'generateQuiz').mockReturnValue([MOCK_QUIZ[0]]);
+
+    const { unmount } = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Switch language to English' }));
+
+    expect(document.documentElement.lang).toBe('en');
+    expect(document.title).toBe('Kids Math Quiz');
+    expect(
+      screen.getByRole('heading', { name: 'Addition · Subtraction · Multiplication · Division' })
+    ).toBeDefined();
+    expect(screen.getByText('Choose a mode!')).toBeDefined();
+
+    // クイズ画面も英語表示
+    fireEvent.click(screen.getByRole('button', { name: 'Addition (+)' }));
+    expect(screen.getByText('Question 1 / 1')).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Quit' })).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: '5' }));
+    act(() => {
+      vi.advanceTimersByTime(1500);
+    });
+
+    // 結果画面も英語表示
+    expect(screen.getByRole('heading', { name: 'Results!' })).toBeDefined();
+    expect(screen.getByText('Awesome! Perfect score! 💮')).toBeDefined();
+    expect(screen.getByRole('button', { name: 'Play Same Mode Again' })).toBeDefined();
+
+    // 再マウントしても英語設定が保持される
+    unmount();
+    render(<App />);
+    expect(screen.getByText('Choose a mode!')).toBeDefined();
+  });
+
+  it('初回アクセスで日本以外からのアクセス時は自動で英語表示になる', async () => {
+    vi.spyOn(window, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({ country: 'US', language: 'en' }),
+    });
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Choose a mode!')).toBeDefined();
+    });
+    expect(document.documentElement.lang).toBe('en');
+  });
+
+  it('保存済み言語がある場合は /api/locale で上書きしない', async () => {
+    window.localStorage.setItem(
+      'kids-math-quiz-settings-v1',
+      JSON.stringify({ questionCount: 5, showMultiplication: true, showDivision: true, isMuted: false, language: 'ja' })
+    );
+    const fetchSpy = vi.spyOn(window, 'fetch');
+
+    render(<App />);
+
+    expect(screen.getByText('モードをえらんでね！')).toBeDefined();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+});
+
+describe('Cloudflare Pages Function: /api/locale', () => {
+  it('JP からは ja、それ以外の国コードからは en を返す', async () => {
+    const jpRes = await onRequestGet({ request: { cf: { country: 'JP' } } });
+    expect(await jpRes.json()).toEqual({ country: 'JP', language: 'ja' });
+
+    const usRes = await onRequestGet({ request: { cf: { country: 'US' } } });
+    expect(await usRes.json()).toEqual({ country: 'US', language: 'en' });
+
+    const unknownRes = await onRequestGet({ request: {} });
+    expect(await unknownRes.json()).toEqual({ country: null, language: 'ja' });
   });
 });

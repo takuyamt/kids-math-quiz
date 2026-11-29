@@ -3,20 +3,20 @@ import React from 'react';
 const QUESTION_COUNTS = [5, 10];
 
 const MODES = [
-  { id: 'addition', label: 'たしざん (+)', alwaysVisible: true },
-  { id: 'subtraction', label: 'ひきざん (-)', alwaysVisible: true },
-  { id: 'multiplication', label: 'かけざん (×)', settingKey: 'showMultiplication' },
-  { id: 'division', label: 'わりざん (÷)', settingKey: 'showDivision' },
+  { id: 'addition', symbol: '+', alwaysVisible: true },
+  { id: 'subtraction', symbol: '-', alwaysVisible: true },
+  { id: 'multiplication', symbol: '×', settingKey: 'showMultiplication' },
+  { id: 'division', symbol: '÷', settingKey: 'showDivision' },
 ];
 
-const StartScreen = ({ settings, onUpdateSettings, onStart }) => {
+const StartScreen = ({ settings, t, onUpdateSettings, onStart }) => {
   const { questionCount, showMultiplication, showDivision } = settings;
 
   const getTitle = () => {
-    const parts = ['たしざん', 'ひきざん'];
-    if (showMultiplication) parts.push('かけざん');
-    if (showDivision) parts.push('わりざん');
-    return parts.join('・');
+    const parts = [t.modes.addition, t.modes.subtraction];
+    if (showMultiplication) parts.push(t.modes.multiplication);
+    if (showDivision) parts.push(t.modes.division);
+    return parts.join(t.titleSeparator);
   };
 
   const visibleModes = MODES.filter(
@@ -29,7 +29,7 @@ const StartScreen = ({ settings, onUpdateSettings, onStart }) => {
 
       <div className="settings">
         <fieldset className="settings-group">
-          <legend className="settings-legend">もんだいすう</legend>
+          <legend className="settings-legend">{t.questionCountLegend}</legend>
           <div className="count-selector">
             {QUESTION_COUNTS.map((count) => (
               <button
@@ -39,14 +39,14 @@ const StartScreen = ({ settings, onUpdateSettings, onStart }) => {
                 aria-pressed={questionCount === count}
                 onClick={() => onUpdateSettings({ questionCount: count })}
               >
-                {count}もん
+                {t.questionCountOption(count)}
               </button>
             ))}
           </div>
         </fieldset>
 
         <fieldset className="settings-group mode-toggles">
-          <legend className="settings-legend">ひょうじするモード</legend>
+          <legend className="settings-legend">{t.showModesLegend}</legend>
           <div className="toggle-list">
             <label className="toggle-label">
               <input
@@ -54,7 +54,7 @@ const StartScreen = ({ settings, onUpdateSettings, onStart }) => {
                 checked={showMultiplication}
                 onChange={(e) => onUpdateSettings({ showMultiplication: e.target.checked })}
               />
-              かけざん
+              {t.modes.multiplication}
             </label>
             <label className="toggle-label">
               <input
@@ -62,13 +62,13 @@ const StartScreen = ({ settings, onUpdateSettings, onStart }) => {
                 checked={showDivision}
                 onChange={(e) => onUpdateSettings({ showDivision: e.target.checked })}
               />
-              わりざん
+              {t.modes.division}
             </label>
           </div>
         </fieldset>
       </div>
 
-      <p className="mode-prompt">モードをえらんでね！</p>
+      <p className="mode-prompt">{t.modePrompt}</p>
       <div className="mode-selection">
         {visibleModes.map((mode) => (
           <button
@@ -77,7 +77,7 @@ const StartScreen = ({ settings, onUpdateSettings, onStart }) => {
             className="btn start-btn"
             onClick={() => onStart(mode.id, questionCount)}
           >
-            {mode.label}
+            {`${t.modes[mode.id]} (${mode.symbol})`}
           </button>
         ))}
       </div>
