@@ -182,7 +182,7 @@ describe('App Component', () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it('保護者向け説明とプライバシーポリシーモーダルを開閉できる', () => {
+  it('保護者向け説明とプライバシーポリシー・お問い合わせモーダルを開閉できる', () => {
     render(<App />);
 
     expect(screen.getByText('保護者・先生の方へ（このアプリについて）')).toBeDefined();
@@ -190,6 +190,13 @@ describe('App Component', () => {
     fireEvent.click(screen.getByRole('button', { name: 'プライバシーポリシー' }));
     expect(screen.getByRole('dialog')).toBeDefined();
     expect(screen.getByText('プライバシーポリシー・子ども向け配慮について')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: 'とじる' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'お問い合わせ' }));
+    expect(screen.getByRole('dialog')).toBeDefined();
+    expect(screen.getByRole('heading', { name: 'お問い合わせ' })).toBeDefined();
 
     fireEvent.click(screen.getByRole('button', { name: 'とじる' }));
     expect(screen.queryByRole('dialog')).toBeNull();

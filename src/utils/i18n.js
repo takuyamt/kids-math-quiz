@@ -72,6 +72,9 @@ export const TRANSLATIONS = {
     parentsDescription:
       '幼児〜小学校低学年を対象に、たしざん・ひきざん（10まで）、かけざん（九九）、わりざん（余りなし）を3択でテンポよく練習できる無料Webアプリです。アカウント登録不要で、間違えた問題の振り返りや学年別のモード表示切り替えに対応しています。',
     privacyLink: 'プライバシーポリシー',
+    contactLink: 'お問い合わせ',
+    contactTitle: 'お問い合わせ',
+    contactOpenExternal: '別タブでフォームを開く',
     privacyTitle: 'プライバシーポリシー・子ども向け配慮について',
     privacyClose: 'とじる',
     privacySections: [
@@ -93,7 +96,7 @@ export const TRANSLATIONS = {
       },
       {
         heading: '5. お問い合わせ',
-        body: '本アプリに関するご質問やご要望は、GitHub リポジトリの Issues ページよりご連絡ください。',
+        body: '本アプリに関するご質問やご要望は、サイト内の「お問い合わせ」フォームよりご連絡ください。',
       },
     ],
   },
@@ -140,6 +143,9 @@ export const TRANSLATIONS = {
     parentsDescription:
       'A free, no-signup math practice web app designed for young learners (ages 5–9). Kids can practice addition and subtraction up to 10, multiplication tables (1–9), and exact division with instant feedback and a missed-question review.',
     privacyLink: 'Privacy Policy',
+    contactLink: 'Contact',
+    contactTitle: 'Contact Us',
+    contactOpenExternal: 'Open form in a new tab',
     privacyTitle: 'Privacy Policy & Child Safety (COPPA)',
     privacyClose: 'Close',
     privacySections: [
@@ -161,7 +167,7 @@ export const TRANSLATIONS = {
       },
       {
         heading: '5. Contact',
-        body: 'For questions or feedback, please reach out via the Issues page on our GitHub repository.',
+        body: 'For questions or feedback, please reach out using the Contact form on this site.',
       },
     ],
   },
@@ -208,6 +214,9 @@ export const TRANSLATIONS = {
     parentsDescription:
       'Aplicación web gratuita sin registro para que niños de primaria practiquen sumas, restas, tablas de multiplicar y divisiones exactas con repaso inmediato de errores.',
     privacyLink: 'Política de privacidad',
+    contactLink: 'Contacto',
+    contactTitle: 'Contacto',
+    contactOpenExternal: 'Abrir formulario en una pestaña nueva',
     privacyTitle: 'Política de privacidad y protección infantil',
     privacyClose: 'Cerrar',
     privacySections: [
@@ -225,7 +234,7 @@ export const TRANSLATIONS = {
       },
       {
         heading: '4. Contacto',
-        body: 'Puedes enviarnos consultas a través de la página de Issues en nuestro repositorio de GitHub.',
+        body: 'Puedes enviarnos consultas a través del formulario de contacto de este sitio.',
       },
     ],
   },
@@ -272,6 +281,9 @@ export const TRANSLATIONS = {
     parentsDescription:
       'Eine kostenlose Mathe-Übungs-App ohne Anmeldung für Grundschulkinder. Trainiert Addition, Subtraktion, das kleine Einmaleins und Division ohne Rest inklusive Fehler-Rückblick.',
     privacyLink: 'Datenschutz',
+    contactLink: 'Kontakt',
+    contactTitle: 'Kontakt',
+    contactOpenExternal: 'Formular in neuem Tab öffnen',
     privacyTitle: 'Datenschutz & Kinderschutz',
     privacyClose: 'Schließen',
     privacySections: [
@@ -289,7 +301,7 @@ export const TRANSLATIONS = {
       },
       {
         heading: '4. Kontakt',
-        body: 'Bei Fragen erreichen Sie uns über die Issues-Seite unseres GitHub-Repositories.',
+        body: 'Bei Fragen erreichen Sie uns über das Kontaktformular auf dieser Website.',
       },
     ],
   },
@@ -336,6 +348,9 @@ export const TRANSLATIONS = {
     parentsDescription:
       'Application gratuite sans inscription permettant aux enfants de pratiquer l’addition, la soustraction, les tables de multiplication et la division exacte avec révision des erreurs.',
     privacyLink: 'Politique de confidentialité',
+    contactLink: 'Contact',
+    contactTitle: 'Contact',
+    contactOpenExternal: 'Ouvrir le formulaire dans un nouvel onglet',
     privacyTitle: 'Confidentialité et protection des enfants',
     privacyClose: 'Fermer',
     privacySections: [
@@ -353,7 +368,7 @@ export const TRANSLATIONS = {
       },
       {
         heading: '4. Contact',
-        body: 'Pour toute question, contactez-nous via la page Issues de notre dépôt GitHub.',
+        body: 'Pour toute question, contactez-nous via le formulaire de contact de ce site.',
       },
     ],
   },
@@ -400,6 +415,9 @@ export const TRANSLATIONS = {
     parentsDescription:
       '회원가입 없이 무료로 이용할 수 있는 유아·초등 저학년용 사칙연산 퀴즈 앱입니다. 덧셈·뺄셈, 구구단 곱셈, 나누어떨어지는 나눗셈 연습과 오답 복습 기능을 제공합니다.',
     privacyLink: '개인정보처리방침',
+    contactLink: '문의하기',
+    contactTitle: '문의하기',
+    contactOpenExternal: '새 탭에서 문의 양식 열기',
     privacyTitle: '개인정보처리방침 및 어린이 보호 정책',
     privacyClose: '닫기',
     privacySections: [
@@ -417,7 +435,7 @@ export const TRANSLATIONS = {
       },
       {
         heading: '4. 문의하기',
-        body: '문의 사항은 GitHub 저장소의 Issues 페이지를 통해 연락해 주세요.',
+        body: '문의 사항은 사이트 내 문의하기 양식을 통해 연락해 주세요.',
       },
     ],
   },
@@ -464,6 +482,9 @@ export const TRANSLATIONS = {
     parentsDescription:
       '免註冊、完全免費的兒童數學練習網頁應用，適合幼兒與國小低年級練習加減法、九九乘法與整除除法，並提供答錯題目的即時複習。',
     privacyLink: '隱私權政策',
+    contactLink: '聯絡我們',
+    contactTitle: '聯絡我們',
+    contactOpenExternal: '在新分頁開啟表單',
     privacyTitle: '隱私權政策與兒童保護說明',
     privacyClose: '關閉',
     privacySections: [
@@ -481,7 +502,7 @@ export const TRANSLATIONS = {
       },
       {
         heading: '4. 聯絡方式',
-        body: '如有任何問題或建議，歡迎透過 GitHub 專案的 Issues 頁面與我們聯繫。',
+        body: '如有任何問題或建議，歡迎透過本站的「聯絡我們」表單與我們聯繫。',
       },
     ],
   },

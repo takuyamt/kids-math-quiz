@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 
-const PrivacyModal = ({ t, onClose }) => {
+const PrivacyModal = ({ t, onClose, onOpenContact }) => {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -30,15 +30,20 @@ const PrivacyModal = ({ t, onClose }) => {
               <p>{sec.body}</p>
             </section>
           ))}
-          <p className="privacy-contact-link">
-            <a
-              href="https://github.com/takuyamt/kids-math-quiz/issues"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              GitHub Issues (takuyamt/kids-math-quiz)
-            </a>
-          </p>
+          {onOpenContact && (
+            <p className="privacy-contact-link">
+              <button
+                type="button"
+                className="footer-link-btn"
+                onClick={() => {
+                  onClose();
+                  onOpenContact();
+                }}
+              >
+                {t.contactLink}
+              </button>
+            </p>
+          )}
         </div>
         <button type="button" className="btn modal-close-btn" onClick={onClose}>
           {t.privacyClose}

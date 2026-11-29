@@ -3,6 +3,7 @@ import StartScreen from './components/StartScreen';
 import QuizScreen from './components/QuizScreen';
 import ResultScreen from './components/ResultScreen';
 import PrivacyModal from './components/PrivacyModal';
+import ContactModal from './components/ContactModal';
 import { generateQuiz } from './utils/mathGenerator';
 import { setSoundMuted } from './utils/sound';
 import {
@@ -26,8 +27,10 @@ const DEFAULT_SETTINGS = {
 
 const loadInitialState = () => {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const normalizedPath = pathname.toLowerCase().replace(/\/+$/, '');
   const urlLanguage = getLanguageFromPathname(pathname);
-  const initialPrivacyOpen = pathname.toLowerCase().replace(/\/+$/, '') === '/privacy';
+  const initialPrivacyOpen = normalizedPath === '/privacy';
+  const initialContactOpen = normalizedPath === '/contact';
 
   try {
     const raw = window.localStorage.getItem(SETTINGS_STORAGE_KEY);
@@ -36,6 +39,7 @@ const loadInitialState = () => {
         settings: { ...DEFAULT_SETTINGS, language: urlLanguage || 'ja' },
         hasExplicitLanguage: Boolean(urlLanguage),
         initialPrivacyOpen,
+        initialContactOpen,
       };
     }
     const parsed = JSON.parse(raw);
@@ -51,12 +55,14 @@ const loadInitialState = () => {
       },
       hasExplicitLanguage: Boolean(urlLanguage || hasSavedLanguage),
       initialPrivacyOpen,
+      initialContactOpen,
     };
   } catch {
     return {
       settings: { ...DEFAULT_SETTINGS, language: urlLanguage || 'ja' },
       hasExplicitLanguage: Boolean(urlLanguage),
       initialPrivacyOpen,
+      initialContactOpen,
     };
   }
 };
@@ -75,6 +81,7 @@ function App() {
   const [gameMode, setGameMode] = useState('addition');
   const [answers, setAnswers] = useState([]);
   const [showPrivacy, setShowPrivacy] = useState(initialRef.current.initialPrivacyOpen);
+  const [showContact, setShowContact] = useState(initialRef.current.initialContactOpen);
   const userSelectedLanguageRef = useRef(initialRef.current.hasExplicitLanguage);
 
   const t = getTranslations(settings.language);
@@ -243,13 +250,23 @@ function App() {
         )}
 
         <div className="footer-links">
-          <button
-            type="button"
-            className="footer-link-btn"
-            onClick={() => setShowPrivacy(true)}
-          >
-            {t.privacyLink}
-          </button>
+          <div className="footer-policy-links">
+            <button
+              type="button"
+              className="footer-link-btn"
+              onClick={() => setShowPrivacy(true)}
+            >
+              {t.privacyLink}
+            </button>
+            <span className="footer-sep" aria-hidden="true">|</span>
+            <button
+              type="button"
+              className="footer-link-btn"
+              onClick={() => setShowContact(true)}
+            >
+              {t.contactLink}
+            </button>
+          </div>
           <nav className="lang-links" aria-label={t.languageSelectAria}>
             {SUPPORTED_LANGUAGES.map((lang) => (
               <a
@@ -269,7 +286,15 @@ function App() {
       </footer>
 
       {showPrivacy && (
-        <PrivacyModal t={t} onClose={() => setShowPrivacy(false)} />
+        <PrivacyModal
+          t={t}
+          onClose={() => setShowPrivacy(false)}
+          onOpenContact={() => setShowContact(true)}
+        />
+      )}
+
+      {showContact && (
+        <ContactModal t={t} onClose={() => setShowContact(false)} />
       )}
     </div>
   );
