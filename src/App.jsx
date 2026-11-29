@@ -4,7 +4,7 @@ import QuizScreen from './components/QuizScreen';
 import ResultScreen from './components/ResultScreen';
 import { generateQuiz } from './utils/mathGenerator';
 import { setSoundMuted } from './utils/sound';
-import { getTranslations } from './utils/i18n';
+import { SUPPORTED_LANGUAGES, isSupportedLanguage, getTranslations } from './utils/i18n';
 import './App.css';
 
 const SETTINGS_STORAGE_KEY = 'kids-math-quiz-settings-v1';
@@ -24,7 +24,7 @@ const loadInitialState = () => {
       return { settings: DEFAULT_SETTINGS, hasSavedLanguage: false };
     }
     const parsed = JSON.parse(raw);
-    const hasSavedLanguage = parsed.language === 'ja' || parsed.language === 'en';
+    const hasSavedLanguage = isSupportedLanguage(parsed.language);
     return {
       settings: {
         questionCount: parsed.questionCount === 10 ? 10 : 5,
@@ -61,12 +61,16 @@ function App() {
     setSoundMuted(settings.isMuted);
     document.documentElement.lang = settings.language;
     document.title = t.appTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', t.metaDescription);
+    }
     try {
       window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
     } catch {
       // ストレージ利用不可環境では無視する
     }
-  }, [settings, t.appTitle]);
+  }, [settings, t.appTitle, t.metaDescription]);
 
   // 初回アクセス時（保存済み言語がない場合）に Cloudflare Pages Function で国判定を行う
   useEffect(() => {
@@ -79,7 +83,7 @@ function App() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!data || userSelectedLanguageRef.current) return;
-        if (data.language === 'en' || data.language === 'ja') {
+        if (isSupportedLanguage(data.language)) {
           setSettings((prev) =>
             prev.language === data.language ? prev : { ...prev, language: data.language }
           );
@@ -96,9 +100,11 @@ function App() {
     setSettings((prev) => ({ ...prev, ...patch }));
   };
 
-  const toggleLanguage = () => {
+  const handleLanguageChange = (e) => {
+    const nextLang = e.target.value;
+    if (!isSupportedLanguage(nextLang)) return;
     userSelectedLanguageRef.current = true;
-    updateSettings({ language: settings.language === 'ja' ? 'en' : 'ja' });
+    updateSettings({ language: nextLang });
   };
 
   const startGame = (mode, count = settings.questionCount) => {
@@ -139,14 +145,18 @@ function App() {
   return (
     <div className="app-container">
       <div className="top-controls">
-        <button
-          type="button"
-          className="lang-toggle-btn"
-          onClick={toggleLanguage}
-          aria-label={t.switchLangAria}
+        <select
+          className="lang-select"
+          value={settings.language}
+          onChange={handleLanguageChange}
+          aria-label={t.languageSelectAria}
         >
-          {t.switchLangLabel}
-        </button>
+          {SUPPORTED_LANGUAGES.map((lang) => (
+            <option key={lang.code} value={lang.code}>
+              🌐 {lang.label}
+            </option>
+          ))}
+        </select>
         <button
           type="button"
           className={`sound-toggle-btn ${settings.isMuted ? 'muted' : ''}`}

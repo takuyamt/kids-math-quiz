@@ -25,7 +25,8 @@ h2 {
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   outline: 3px solid var(--primary-color);
   outline-offset: 2px;
 }
@@ -52,7 +53,7 @@ input:focus-visible {
   gap: 0.5rem;
 }
 
-.lang-toggle-btn,
+.lang-select,
 .sound-toggle-btn {
   padding: 0.4rem 0.75rem;
   font-size: 0.9rem;
@@ -67,7 +68,7 @@ input:focus-visible {
   white-space: nowrap;
 }
 
-.lang-toggle-btn:hover,
+.lang-select:hover,
 .sound-toggle-btn:hover {
   background: #dff3f1;
 }
@@ -493,7 +494,7 @@ input:focus-visible {
     gap: 0.35rem;
   }
 
-  .lang-toggle-btn,
+  .lang-select,
   .sound-toggle-btn {
     padding: 0.35rem 0.6rem;
     font-size: 0.8rem;

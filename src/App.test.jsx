@@ -100,12 +100,13 @@ describe('App Component', () => {
     expect(screen.queryByRole('heading', { name: 'けっか はっぴょう！' })).toBeNull();
   });
 
-  it('英語表示に切り替えられ、全画面が英語になり設定も保持される', () => {
+  it('言語セレクターで英語や他言語に切り替えられ、設定も保持される', () => {
     vi.useFakeTimers();
     vi.spyOn(mathGenerator, 'generateQuiz').mockReturnValue([MOCK_QUIZ[0]]);
 
     const { unmount } = render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Switch language to English' }));
+    const langSelect = screen.getByRole('combobox', { name: 'げんごを えらぶ' });
+    fireEvent.change(langSelect, { target: { value: 'en' } });
 
     expect(document.documentElement.lang).toBe('en');
     expect(document.title).toBe('Kids Math Quiz');
@@ -129,24 +130,31 @@ describe('App Component', () => {
     expect(screen.getByText('Awesome! Perfect score! 💮')).toBeDefined();
     expect(screen.getByRole('button', { name: 'Play Same Mode Again' })).toBeDefined();
 
-    // 再マウントしても英語設定が保持される
+    // スペイン語に切替
+    fireEvent.change(screen.getByRole('combobox', { name: 'Select language' }), {
+      target: { value: 'es' },
+    });
+    expect(document.documentElement.lang).toBe('es');
+    expect(screen.getByRole('heading', { name: '¡Resultados!' })).toBeDefined();
+
+    // 再マウントしても選択言語（スペイン語）が保持される
     unmount();
     render(<App />);
-    expect(screen.getByText('Choose a mode!')).toBeDefined();
+    expect(screen.getByText('¡Elige un modo!')).toBeDefined();
   });
 
-  it('初回アクセスで日本以外からのアクセス時は自動で英語表示になる', async () => {
+  it('初回アクセスで日本以外からのアクセス時は自動で該当言語表示になる', async () => {
     vi.spyOn(window, 'fetch').mockResolvedValue({
       ok: true,
-      json: async () => ({ country: 'US', language: 'en' }),
+      json: async () => ({ country: 'KR', language: 'ko' }),
     });
 
     render(<App />);
 
     await waitFor(() => {
-      expect(screen.getByText('Choose a mode!')).toBeDefined();
+      expect(screen.getByText('모드를 골라 보세요!')).toBeDefined();
     });
-    expect(document.documentElement.lang).toBe('en');
+    expect(document.documentElement.lang).toBe('ko');
   });
 
   it('保存済み言語がある場合は /api/locale で上書きしない', async () => {
@@ -164,13 +172,24 @@ describe('App Component', () => {
 });
 
 describe('Cloudflare Pages Function: /api/locale', () => {
-  it('JP からは ja、それ以外の国コードからは en を返す', async () => {
-    const jpRes = await onRequestGet({ request: { cf: { country: 'JP' } } });
-    expect(await jpRes.json()).toEqual({ country: 'JP', language: 'ja' });
+  it.each([
+    ['JP', 'ja'],
+    ['US', 'en'],
+    ['GB', 'en'],
+    ['ES', 'es'],
+    ['MX', 'es'],
+    ['DE', 'de'],
+    ['AT', 'de'],
+    ['FR', 'fr'],
+    ['KR', 'ko'],
+    ['TW', 'zh-TW'],
+    ['HK', 'zh-TW'],
+  ])('国コード %s に対して言語 %s を返す', async (country, expectedLanguage) => {
+    const res = await onRequestGet({ request: { cf: { country } } });
+    expect(await res.json()).toEqual({ country, language: expectedLanguage });
+  });
 
-    const usRes = await onRequestGet({ request: { cf: { country: 'US' } } });
-    expect(await usRes.json()).toEqual({ country: 'US', language: 'en' });
-
+  it('国コードが取得できない場合は ja を返す', async () => {
     const unknownRes = await onRequestGet({ request: {} });
     expect(await unknownRes.json()).toEqual({ country: null, language: 'ja' });
   });
