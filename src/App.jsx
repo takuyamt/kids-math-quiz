@@ -2,9 +2,16 @@ import React, { useState, useEffect, useRef } from 'react';
 import StartScreen from './components/StartScreen';
 import QuizScreen from './components/QuizScreen';
 import ResultScreen from './components/ResultScreen';
+import PrivacyModal from './components/PrivacyModal';
 import { generateQuiz } from './utils/mathGenerator';
 import { setSoundMuted } from './utils/sound';
-import { SUPPORTED_LANGUAGES, isSupportedLanguage, getTranslations } from './utils/i18n';
+import {
+  SUPPORTED_LANGUAGES,
+  LANGUAGE_TO_PATH,
+  isSupportedLanguage,
+  getLanguageFromPathname,
+  getTranslations,
+} from './utils/i18n';
 import './App.css';
 
 const SETTINGS_STORAGE_KEY = 'kids-math-quiz-settings-v1';
@@ -18,25 +25,39 @@ const DEFAULT_SETTINGS = {
 };
 
 const loadInitialState = () => {
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const urlLanguage = getLanguageFromPathname(pathname);
+  const initialPrivacyOpen = pathname.toLowerCase().replace(/\/+$/, '') === '/privacy';
+
   try {
     const raw = window.localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (!raw) {
-      return { settings: DEFAULT_SETTINGS, hasSavedLanguage: false };
+      return {
+        settings: { ...DEFAULT_SETTINGS, language: urlLanguage || 'ja' },
+        hasExplicitLanguage: Boolean(urlLanguage),
+        initialPrivacyOpen,
+      };
     }
     const parsed = JSON.parse(raw);
     const hasSavedLanguage = isSupportedLanguage(parsed.language);
+    const resolvedLanguage = urlLanguage || (hasSavedLanguage ? parsed.language : 'ja');
     return {
       settings: {
         questionCount: parsed.questionCount === 10 ? 10 : 5,
         showMultiplication: typeof parsed.showMultiplication === 'boolean' ? parsed.showMultiplication : true,
         showDivision: typeof parsed.showDivision === 'boolean' ? parsed.showDivision : true,
         isMuted: typeof parsed.isMuted === 'boolean' ? parsed.isMuted : false,
-        language: hasSavedLanguage ? parsed.language : 'ja',
+        language: resolvedLanguage,
       },
-      hasSavedLanguage,
+      hasExplicitLanguage: Boolean(urlLanguage || hasSavedLanguage),
+      initialPrivacyOpen,
     };
   } catch {
-    return { settings: DEFAULT_SETTINGS, hasSavedLanguage: false };
+    return {
+      settings: { ...DEFAULT_SETTINGS, language: urlLanguage || 'ja' },
+      hasExplicitLanguage: Boolean(urlLanguage),
+      initialPrivacyOpen,
+    };
   }
 };
 
@@ -53,7 +74,8 @@ function App() {
   const [score, setScore] = useState(0);
   const [gameMode, setGameMode] = useState('addition');
   const [answers, setAnswers] = useState([]);
-  const userSelectedLanguageRef = useRef(initialRef.current.hasSavedLanguage);
+  const [showPrivacy, setShowPrivacy] = useState(initialRef.current.initialPrivacyOpen);
+  const userSelectedLanguageRef = useRef(initialRef.current.hasExplicitLanguage);
 
   const t = getTranslations(settings.language);
 
@@ -72,7 +94,7 @@ function App() {
     }
   }, [settings, t.appTitle, t.metaDescription]);
 
-  // 初回アクセス時（保存済み言語がない場合）に Cloudflare Pages Function で国判定を行う
+  // 初回アクセス時（URL指定・保存済み言語がない場合）に Cloudflare Pages Function で国判定を行う
   useEffect(() => {
     if (userSelectedLanguageRef.current) return;
     if (typeof window === 'undefined' || typeof window.fetch !== 'function') return;
@@ -105,6 +127,15 @@ function App() {
     if (!isSupportedLanguage(nextLang)) return;
     userSelectedLanguageRef.current = true;
     updateSettings({ language: nextLang });
+
+    const nextPath = LANGUAGE_TO_PATH[nextLang];
+    if (nextPath && typeof window !== 'undefined' && window.history?.replaceState) {
+      try {
+        window.history.replaceState(null, '', nextPath);
+      } catch {
+        // history 操作不可環境では無視
+      }
+    }
   };
 
   const startGame = (mode, count = settings.questionCount) => {
@@ -143,62 +174,102 @@ function App() {
   };
 
   return (
-    <div className="app-container">
-      <div className="top-controls">
-        <select
-          className="lang-select"
-          value={settings.language}
-          onChange={handleLanguageChange}
-          aria-label={t.languageSelectAria}
-        >
-          {SUPPORTED_LANGUAGES.map((lang) => (
-            <option key={lang.code} value={lang.code}>
-              🌐 {lang.label}
-            </option>
-          ))}
-        </select>
-        <button
-          type="button"
-          className={`sound-toggle-btn ${settings.isMuted ? 'muted' : ''}`}
-          onClick={() => updateSettings({ isMuted: !settings.isMuted })}
-          aria-pressed={!settings.isMuted}
-          aria-label={settings.isMuted ? t.soundTurnOnAria : t.soundTurnOffAria}
-        >
-          {settings.isMuted ? t.soundOff : t.soundOn}
-        </button>
-      </div>
+    <div className="app-wrapper">
+      <main className="app-container">
+        <div className="top-controls">
+          <select
+            className="lang-select"
+            value={settings.language}
+            onChange={handleLanguageChange}
+            aria-label={t.languageSelectAria}
+          >
+            {SUPPORTED_LANGUAGES.map((lang) => (
+              <option key={lang.code} value={lang.code}>
+                🌐 {lang.label}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            className={`sound-toggle-btn ${settings.isMuted ? 'muted' : ''}`}
+            onClick={() => updateSettings({ isMuted: !settings.isMuted })}
+            aria-pressed={!settings.isMuted}
+            aria-label={settings.isMuted ? t.soundTurnOnAria : t.soundTurnOffAria}
+          >
+            {settings.isMuted ? t.soundOff : t.soundOn}
+          </button>
+        </div>
 
-      {gameState === 'start' && (
-        <StartScreen
-          settings={settings}
-          t={t}
-          onUpdateSettings={updateSettings}
-          onStart={startGame}
-        />
-      )}
+        {gameState === 'start' && (
+          <StartScreen
+            settings={settings}
+            t={t}
+            onUpdateSettings={updateSettings}
+            onStart={startGame}
+          />
+        )}
 
-      {gameState === 'quiz' && quizData.length > 0 && (
-        <QuizScreen
-          key={currentIndex}
-          problem={quizData[currentIndex]}
-          currentNumber={currentIndex + 1}
-          totalQuestions={quizData.length}
-          t={t}
-          onAnswer={handleAnswer}
-          onQuit={backToStart}
-        />
-      )}
+        {gameState === 'quiz' && quizData.length > 0 && (
+          <QuizScreen
+            key={currentIndex}
+            problem={quizData[currentIndex]}
+            currentNumber={currentIndex + 1}
+            totalQuestions={quizData.length}
+            t={t}
+            onAnswer={handleAnswer}
+            onQuit={backToStart}
+          />
+        )}
 
-      {gameState === 'result' && (
-        <ResultScreen
-          score={score}
-          total={quizData.length}
-          mode={gameMode}
-          answers={answers}
-          t={t}
-          onReplay={replaySameMode}
-          onBackToStart={backToStart}
-        />
+        {gameState === 'result' && (
+          <ResultScreen
+            score={score}
+            total={quizData.length}
+            mode={gameMode}
+            answers={answers}
+            t={t}
+            onReplay={replaySameMode}
+            onBackToStart={backToStart}
+          />
+        )}
+      </main>
+
+      <footer className="site-footer">
+        {gameState === 'start' && (
+          <details className="parents-info">
+            <summary>{t.parentsSummary}</summary>
+            <p>{t.parentsDescription}</p>
+          </details>
+        )}
+
+        <div className="footer-links">
+          <button
+            type="button"
+            className="footer-link-btn"
+            onClick={() => setShowPrivacy(true)}
+          >
+            {t.privacyLink}
+          </button>
+          <nav className="lang-links" aria-label={t.languageSelectAria}>
+            {SUPPORTED_LANGUAGES.map((lang) => (
+              <a
+                key={lang.code}
+                href={lang.path}
+                hrefLang={lang.code === 'zh-TW' ? 'zh-Hant' : lang.code}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLanguageChange({ target: { value: lang.code } });
+                }}
+              >
+                {lang.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </footer>
+
+      {showPrivacy && (
+        <PrivacyModal t={t} onClose={() => setShowPrivacy(false)} />
       )}
     </div>
   );

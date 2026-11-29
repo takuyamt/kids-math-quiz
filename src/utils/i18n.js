@@ -1,16 +1,36 @@
 export const SUPPORTED_LANGUAGES = [
-  { code: 'ja', label: '日本語' },
-  { code: 'en', label: 'English' },
-  { code: 'es', label: 'Español' },
-  { code: 'de', label: 'Deutsch' },
-  { code: 'fr', label: 'Français' },
-  { code: 'ko', label: '한국어' },
-  { code: 'zh-TW', label: '繁體中文' },
+  { code: 'ja', label: '日本語', path: '/ja/' },
+  { code: 'en', label: 'English', path: '/en/' },
+  { code: 'es', label: 'Español', path: '/es/' },
+  { code: 'de', label: 'Deutsch', path: '/de/' },
+  { code: 'fr', label: 'Français', path: '/fr/' },
+  { code: 'ko', label: '한국어', path: '/ko/' },
+  { code: 'zh-TW', label: '繁體中文', path: '/zh-tw/' },
 ];
+
+export const PATH_TO_LANGUAGE = {
+  ja: 'ja',
+  en: 'en',
+  es: 'es',
+  de: 'de',
+  fr: 'fr',
+  ko: 'ko',
+  'zh-tw': 'zh-TW',
+};
+
+export const LANGUAGE_TO_PATH = {
+  ja: '/ja/',
+  en: '/en/',
+  es: '/es/',
+  de: '/de/',
+  fr: '/fr/',
+  ko: '/ko/',
+  'zh-TW': '/zh-tw/',
+};
 
 export const TRANSLATIONS = {
   ja: {
-    appTitle: 'さんすうクイズ',
+    appTitle: 'さんすうクイズ | 子ども向け無料計算ゲーム',
     metaDescription: '子ども向けのたしざん・ひきざん・かけざん・わりざんを3択で楽しく学べる無料算数クイズアプリです。',
     titleSeparator: '・',
     soundOn: '🔊 おとON',
@@ -48,9 +68,37 @@ export const TRANSLATIONS = {
     reviewYours: (selected) => `（えらんだ こたえ: ${selected}）`,
     replaySameMode: 'おなじ モードで もういちど',
     backToStart: 'モードえらびに もどる',
+    parentsSummary: '保護者・先生の方へ（このアプリについて）',
+    parentsDescription:
+      '幼児〜小学校低学年を対象に、たしざん・ひきざん（10まで）、かけざん（九九）、わりざん（余りなし）を3択でテンポよく練習できる無料Webアプリです。アカウント登録不要で、間違えた問題の振り返りや学年別のモード表示切り替えに対応しています。',
+    privacyLink: 'プライバシーポリシー',
+    privacyTitle: 'プライバシーポリシー・子ども向け配慮について',
+    privacyClose: 'とじる',
+    privacySections: [
+      {
+        heading: '1. 個人情報の取り扱い（COPPA等の子ども向け配慮）',
+        body: '当サイトは子ども向けの無料学習アプリであり、氏名・メールアドレス・住所などの個人情報を一切収集しません。アカウント登録も不要です。',
+      },
+      {
+        heading: '2. ブラウザ保存機能（localStorage）の利用',
+        body: '問題数・表示モード・効果音・言語設定を次回アクセス時にも保持するため、お使いの端末の localStorage のみを使用します。これらの設定データは外部サーバーへ送信されません。',
+      },
+      {
+        heading: '3. 初回言語の自動判定について',
+        body: '初回アクセス時に適切な言語を表示するため、Cloudflare のネットワーク情報から国コードのみを一時的に参照します。IPアドレスや個人を特定する情報は保存しません。',
+      },
+      {
+        heading: '4. 広告配信ポリシー（非パーソナライズ広告）',
+        body: '当サイトで第三者配信の広告サービス（Google AdSense 等）を利用する場合は、米国児童オンラインプライバシー保護法（COPPA）および各国の法令・ガイドラインを遵守し、行動ターゲティングを行わない「子ども向け非パーソナライズ広告」のみを配信します。',
+      },
+      {
+        heading: '5. お問い合わせ',
+        body: '本アプリに関するご質問やご要望は、GitHub リポジトリの Issues ページよりご連絡ください。',
+      },
+    ],
   },
   en: {
-    appTitle: 'Kids Math Quiz',
+    appTitle: 'Kids Math Quiz | Free Fun Math Practice Game',
     metaDescription: 'A fun, free multiple-choice math quiz for kids covering addition, subtraction, multiplication, and division.',
     titleSeparator: ' · ',
     soundOn: '🔊 Sound ON',
@@ -88,9 +136,37 @@ export const TRANSLATIONS = {
     reviewYours: (selected) => `(Your answer: ${selected})`,
     replaySameMode: 'Play Same Mode Again',
     backToStart: 'Back to Mode Select',
+    parentsSummary: 'For Parents & Teachers (About This App)',
+    parentsDescription:
+      'A free, no-signup math practice web app designed for young learners (ages 5–9). Kids can practice addition and subtraction up to 10, multiplication tables (1–9), and exact division with instant feedback and a missed-question review.',
+    privacyLink: 'Privacy Policy',
+    privacyTitle: 'Privacy Policy & Child Safety (COPPA)',
+    privacyClose: 'Close',
+    privacySections: [
+      {
+        heading: '1. No Personal Data Collection (Child-Directed / COPPA)',
+        body: 'This site is a free educational app for children. We do not require registration and do not collect personal information such as names, email addresses, or locations.',
+      },
+      {
+        heading: '2. Local Storage Usage',
+        body: 'We use your browser’s localStorage solely to remember your quiz preferences (question count, visible modes, sound, and language) on your device. This data is never sent to external servers.',
+      },
+      {
+        heading: '3. Automatic Initial Language Detection',
+        body: 'On your first visit, we check only the country code provided by Cloudflare to choose an appropriate default language. IP addresses and personally identifiable data are not stored.',
+      },
+      {
+        heading: '4. Advertising Policy (Non-Personalized Ads)',
+        body: 'If third-party advertising (such as Google AdSense) is displayed on this site, it is strictly configured for child-directed treatment (COPPA compliant) to serve only non-personalized ads without behavioral tracking.',
+      },
+      {
+        heading: '5. Contact',
+        body: 'For questions or feedback, please reach out via the Issues page on our GitHub repository.',
+      },
+    ],
   },
   es: {
-    appTitle: 'Quiz de Matemáticas',
+    appTitle: 'Quiz de Matemáticas | Juego Gratis para Niños',
     metaDescription: 'Un divertido juego gratuito de matemáticas para niños con sumas, restas, multiplicaciones y divisiones.',
     titleSeparator: ' · ',
     soundOn: '🔊 Sonido ON',
@@ -128,9 +204,33 @@ export const TRANSLATIONS = {
     reviewYours: (selected) => `(Tu respuesta: ${selected})`,
     replaySameMode: 'Jugar de nuevo',
     backToStart: 'Volver a los modos',
+    parentsSummary: 'Para padres y docentes (Acerca de esta app)',
+    parentsDescription:
+      'Aplicación web gratuita sin registro para que niños de primaria practiquen sumas, restas, tablas de multiplicar y divisiones exactas con repaso inmediato de errores.',
+    privacyLink: 'Política de privacidad',
+    privacyTitle: 'Política de privacidad y protección infantil',
+    privacyClose: 'Cerrar',
+    privacySections: [
+      {
+        heading: '1. Sin recopilación de datos personales (COPPA)',
+        body: 'Esta aplicación educativa está pensada para niños y no recopila información personal ni requiere registro.',
+      },
+      {
+        heading: '2. Almacenamiento local',
+        body: 'Solo usamos localStorage en tu dispositivo para guardar preferencias (cantidad de preguntas, modos, sonido e idioma).',
+      },
+      {
+        heading: '3. Publicidad no personalizada',
+        body: 'En caso de mostrar anuncios (como Google AdSense), se configuran exclusivamente como anuncios no personalizados aptos para público infantil.',
+      },
+      {
+        heading: '4. Contacto',
+        body: 'Puedes enviarnos consultas a través de la página de Issues en nuestro repositorio de GitHub.',
+      },
+    ],
   },
   de: {
-    appTitle: 'Mathe-Quiz für Kinder',
+    appTitle: 'Mathe-Quiz für Kinder | Kostenlos Rechnen Üben',
     metaDescription: 'Ein kostenloses Mathe-Quiz für Kinder zum spielerischen Üben von Addition, Subtraktion, Multiplikation und Division.',
     titleSeparator: ' · ',
     soundOn: '🔊 Ton AN',
@@ -168,9 +268,33 @@ export const TRANSLATIONS = {
     reviewYours: (selected) => `(Deine Antwort: ${selected})`,
     replaySameMode: 'Nochmal spielen',
     backToStart: 'Zur Modusauswahl',
+    parentsSummary: 'Für Eltern & Lehrkräfte (Über diese App)',
+    parentsDescription:
+      'Eine kostenlose Mathe-Übungs-App ohne Anmeldung für Grundschulkinder. Trainiert Addition, Subtraktion, das kleine Einmaleins und Division ohne Rest inklusive Fehler-Rückblick.',
+    privacyLink: 'Datenschutz',
+    privacyTitle: 'Datenschutz & Kinderschutz',
+    privacyClose: 'Schließen',
+    privacySections: [
+      {
+        heading: '1. Keine Erhebung personenbezogener Daten',
+        body: 'Diese Lern-App richtet sich an Kinder, erfordert keine Anmeldung und sammelt keine persönlichen Daten.',
+      },
+      {
+        heading: '2. Lokaler Speicher (localStorage)',
+        body: 'Einstellungen wie Fragenanzahl, Ton und Sprache werden ausschließlich lokal in Ihrem Browser gespeichert.',
+      },
+      {
+        heading: '3. Nicht personalisierte Werbung',
+        body: 'Falls Werbung (z. B. Google AdSense) angezeigt wird, erfolgt dies streng kindgerecht ohne personalisiertes Tracking.',
+      },
+      {
+        heading: '4. Kontakt',
+        body: 'Bei Fragen erreichen Sie uns über die Issues-Seite unseres GitHub-Repositories.',
+      },
+    ],
   },
   fr: {
-    appTitle: 'Quiz de Maths',
+    appTitle: 'Quiz de Maths | Jeu Gratuit pour Enfants',
     metaDescription: 'Un quiz de mathématiques gratuit et amusant pour les enfants : addition, soustraction, multiplication et division.',
     titleSeparator: ' · ',
     soundOn: '🔊 Son ON',
@@ -208,9 +332,33 @@ export const TRANSLATIONS = {
     reviewYours: (selected) => `(Ta réponse : ${selected})`,
     replaySameMode: 'Rejouer ce mode',
     backToStart: 'Choisir un autre mode',
+    parentsSummary: 'Pour les parents et enseignants',
+    parentsDescription:
+      'Application gratuite sans inscription permettant aux enfants de pratiquer l’addition, la soustraction, les tables de multiplication et la division exacte avec révision des erreurs.',
+    privacyLink: 'Politique de confidentialité',
+    privacyTitle: 'Confidentialité et protection des enfants',
+    privacyClose: 'Fermer',
+    privacySections: [
+      {
+        heading: '1. Aucune collecte de données personnelles',
+        body: 'Cette application éducative pour enfants ne nécessite aucun compte et ne collecte aucune donnée personnelle.',
+      },
+      {
+        heading: '2. Stockage local',
+        body: 'Le stockage local du navigateur sert uniquement à mémoriser vos préférences (langue, son, modes).',
+      },
+      {
+        heading: '3. Publicité non personnalisée',
+        body: 'Si des annonces sont affichées, elles sont configurées pour le public enfant (non personnalisées, sans suivi comportemental).',
+      },
+      {
+        heading: '4. Contact',
+        body: 'Pour toute question, contactez-nous via la page Issues de notre dépôt GitHub.',
+      },
+    ],
   },
   ko: {
-    appTitle: '어린이 수학 퀴즈',
+    appTitle: '어린이 수학 퀴즈 | 무료 연산 연습 게임',
     metaDescription: '덧셈, 뺄셈, 곱셈, 나눗셈을 재미있게 연습할 수 있는 무료 어린이 수학 퀴즈 앱입니다.',
     titleSeparator: ' · ',
     soundOn: '🔊 소리 ON',
@@ -248,9 +396,33 @@ export const TRANSLATIONS = {
     reviewYours: (selected) => `(고른 답: ${selected})`,
     replaySameMode: '같은 모드로 다시 풀기',
     backToStart: '모드 선택으로 돌아가기',
+    parentsSummary: '학부모님과 선생님을 위한 안내',
+    parentsDescription:
+      '회원가입 없이 무료로 이용할 수 있는 유아·초등 저학년용 사칙연산 퀴즈 앱입니다. 덧셈·뺄셈, 구구단 곱셈, 나누어떨어지는 나눗셈 연습과 오답 복습 기능을 제공합니다.',
+    privacyLink: '개인정보처리방침',
+    privacyTitle: '개인정보처리방침 및 어린이 보호 정책',
+    privacyClose: '닫기',
+    privacySections: [
+      {
+        heading: '1. 개인정보 미수집 (어린이 보호)',
+        body: '본 앱은 어린이용 교육 서비스이며 회원가입이 필요 없고 이름·이메일 등 개인정보를 수집하지 않습니다.',
+      },
+      {
+        heading: '2. 로컬 저장소(localStorage) 사용',
+        body: '문제 수, 소리, 언어 등의 설정은 기기 내 브라우저에만 저장되며 외부 서버로 전송되지 않습니다.',
+      },
+      {
+        heading: '3. 비개인화 광고 정책',
+        body: '향후 광고(Google AdSense 등)를 표시할 경우 COPPA 등 어린이 보호 규정에 따라 비개인화 광고만 제공합니다.',
+      },
+      {
+        heading: '4. 문의하기',
+        body: '문의 사항은 GitHub 저장소의 Issues 페이지를 통해 연락해 주세요.',
+      },
+    ],
   },
   'zh-TW': {
-    appTitle: '兒童數學測驗',
+    appTitle: '兒童數學測驗 | 免費加減乘除練習遊戲',
     metaDescription: '免費又好玩的兒童數學三選一測驗，輕鬆練習加法、減法、乘法與除法。',
     titleSeparator: '・',
     soundOn: '🔊 音效開',
@@ -288,11 +460,41 @@ export const TRANSLATIONS = {
     reviewYours: (selected) => `（你的答案：${selected}）`,
     replaySameMode: '再玩一次相同模式',
     backToStart: '回到模式選擇',
+    parentsSummary: '給家長與老師的說明（關於本應用）',
+    parentsDescription:
+      '免註冊、完全免費的兒童數學練習網頁應用，適合幼兒與國小低年級練習加減法、九九乘法與整除除法，並提供答錯題目的即時複習。',
+    privacyLink: '隱私權政策',
+    privacyTitle: '隱私權政策與兒童保護說明',
+    privacyClose: '關閉',
+    privacySections: [
+      {
+        heading: '1. 不收集個人資料（兒童保護）',
+        body: '本網站為兒童學習應用，無須註冊帳號，也不會收集姓名、電子郵件等個人資料。',
+      },
+      {
+        heading: '2. 瀏覽器本地儲存（localStorage）',
+        body: '僅在您的裝置上使用 localStorage 記住題數、音效與語言設定，不會傳送至外部伺服器。',
+      },
+      {
+        heading: '3. 非個人化廣告政策',
+        body: '若未來顯示第三方廣告（如 Google AdSense），將嚴格遵循兒童保護規範（COPPA），僅提供非個人化廣告。',
+      },
+      {
+        heading: '4. 聯絡方式',
+        body: '如有任何問題或建議，歡迎透過 GitHub 專案的 Issues 頁面與我們聯繫。',
+      },
+    ],
   },
 };
 
 export const isSupportedLanguage = (code) =>
   Object.prototype.hasOwnProperty.call(TRANSLATIONS, code);
+
+export const getLanguageFromPathname = (pathname) => {
+  if (!pathname) return null;
+  const segment = pathname.toLowerCase().replace(/^\/+|\/+$/g, '');
+  return PATH_TO_LANGUAGE[segment] || null;
+};
 
 export const getTranslations = (language) =>
   TRANSLATIONS[language] || TRANSLATIONS.ja;

@@ -516,6 +516,141 @@ select:focus-visible {
   }
 }
 
+/* Footer & Parents Info */
+.app-wrapper {
+  width: 100%;
+}
+
+.site-footer {
+  margin: 0.75rem 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+  text-align: center;
+}
+
+.parents-info {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #e2ecea;
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
+
+.parents-info summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--text-color);
+  font-size: 0.9rem;
+}
+
+.parents-info p {
+  margin: 0.5rem 0 0;
+  line-height: 1.6;
+  font-size: 0.85rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.footer-link-btn {
+  background: none;
+  border: none;
+  color: var(--secondary-dark);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+}
+
+.lang-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.lang-links a {
+  color: var(--muted-text);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.lang-links a:hover {
+  text-decoration: underline;
+  color: var(--text-color);
+}
+
+/* Privacy Policy Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 1.25rem;
+  max-width: 540px;
+  width: 100%;
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: 1.5rem;
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  margin: 0 0 1rem;
+  text-align: center;
+}
+
+.privacy-section {
+  margin-bottom: 0.9rem;
+}
+
+.privacy-section h3 {
+  font-size: 0.95rem;
+  margin: 0 0 0.3rem;
+  color: var(--text-color);
+}
+
+.privacy-section p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted-text);
+}
+
+.privacy-contact-link {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.88rem;
+}
+
+.privacy-contact-link a {
+  color: var(--secondary-dark);
+  font-weight: bold;
+}
+
+.modal-close-btn {
+  display: block;
+  margin: 0 auto;
+  font-size: 1rem;
+  padding: 0.65rem 1.75rem;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .start-screen .decorations span,

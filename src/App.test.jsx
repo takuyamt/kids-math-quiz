@@ -12,6 +12,7 @@ const MOCK_QUIZ = [
 describe('App Component', () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.history.replaceState(null, '', '/');
   });
 
   afterEach(() => {
@@ -109,7 +110,7 @@ describe('App Component', () => {
     fireEvent.change(langSelect, { target: { value: 'en' } });
 
     expect(document.documentElement.lang).toBe('en');
-    expect(document.title).toBe('Kids Math Quiz');
+    expect(document.title).toBe('Kids Math Quiz | Free Fun Math Practice Game');
     expect(
       screen.getByRole('heading', { name: 'Addition · Subtraction · Multiplication · Division' })
     ).toBeDefined();
@@ -168,6 +169,30 @@ describe('App Component', () => {
 
     expect(screen.getByText('モードをえらんでね！')).toBeDefined();
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('言語別URL（/fr/）で開くとフランス語が初期選択され /api/locale を呼ばない', () => {
+    window.history.replaceState(null, '', '/fr/');
+    const fetchSpy = vi.spyOn(window, 'fetch');
+
+    render(<App />);
+
+    expect(screen.getByText('Choisis un mode !')).toBeDefined();
+    expect(document.documentElement.lang).toBe('fr');
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it('保護者向け説明とプライバシーポリシーモーダルを開閉できる', () => {
+    render(<App />);
+
+    expect(screen.getByText('保護者・先生の方へ（このアプリについて）')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: 'プライバシーポリシー' }));
+    expect(screen.getByRole('dialog')).toBeDefined();
+    expect(screen.getByText('プライバシーポリシー・子ども向け配慮について')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: 'とじる' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });
 
