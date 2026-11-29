@@ -71,6 +71,8 @@ export const TRANSLATIONS = {
     parentsSummary: '保護者・先生の方へ（このアプリについて）',
     parentsDescription:
       '幼児〜小学校低学年を対象に、たしざん・ひきざん（10まで）、かけざん（九九）、わりざん（余りなし）を3択でテンポよく練習できる無料Webアプリです。アカウント登録不要で、間違えた問題の振り返りや学年別のモード表示切り替えに対応しています。',
+    guideLink: '算数の教え方ガイド',
+    aboutLink: 'このサイトについて',
     privacyLink: 'プライバシーポリシー',
     contactLink: 'お問い合わせ',
     contactTitle: 'お問い合わせ',
@@ -142,6 +144,8 @@ export const TRANSLATIONS = {
     parentsSummary: 'For Parents & Teachers (About This App)',
     parentsDescription:
       'A free, no-signup math practice web app designed for young learners (ages 5–9). Kids can practice addition and subtraction up to 10, multiplication tables (1–9), and exact division with instant feedback and a missed-question review.',
+    guideLink: 'Math Guide',
+    aboutLink: 'About',
     privacyLink: 'Privacy Policy',
     contactLink: 'Contact',
     contactTitle: 'Contact Us',
@@ -213,6 +217,8 @@ export const TRANSLATIONS = {
     parentsSummary: 'Para padres y docentes (Acerca de esta app)',
     parentsDescription:
       'Aplicación web gratuita sin registro para que niños de primaria practiquen sumas, restas, tablas de multiplicar y divisiones exactas con repaso inmediato de errores.',
+    guideLink: 'Guía de matemáticas',
+    aboutLink: 'Acerca de',
     privacyLink: 'Política de privacidad',
     contactLink: 'Contacto',
     contactTitle: 'Contacto',
@@ -280,6 +286,8 @@ export const TRANSLATIONS = {
     parentsSummary: 'Für Eltern & Lehrkräfte (Über diese App)',
     parentsDescription:
       'Eine kostenlose Mathe-Übungs-App ohne Anmeldung für Grundschulkinder. Trainiert Addition, Subtraktion, das kleine Einmaleins und Division ohne Rest inklusive Fehler-Rückblick.',
+    guideLink: 'Mathe-Ratgeber',
+    aboutLink: 'Über uns',
     privacyLink: 'Datenschutz',
     contactLink: 'Kontakt',
     contactTitle: 'Kontakt',
@@ -347,6 +355,8 @@ export const TRANSLATIONS = {
     parentsSummary: 'Pour les parents et enseignants',
     parentsDescription:
       'Application gratuite sans inscription permettant aux enfants de pratiquer l’addition, la soustraction, les tables de multiplication et la division exacte avec révision des erreurs.',
+    guideLink: 'Guide de maths',
+    aboutLink: 'À propos',
     privacyLink: 'Politique de confidentialité',
     contactLink: 'Contact',
     contactTitle: 'Contact',
@@ -414,6 +424,8 @@ export const TRANSLATIONS = {
     parentsSummary: '학부모님과 선생님을 위한 안내',
     parentsDescription:
       '회원가입 없이 무료로 이용할 수 있는 유아·초등 저학년용 사칙연산 퀴즈 앱입니다. 덧셈·뺄셈, 구구단 곱셈, 나누어떨어지는 나눗셈 연습과 오답 복습 기능을 제공합니다.',
+    guideLink: '수학 학습 가이드',
+    aboutLink: '사이트 소개',
     privacyLink: '개인정보처리방침',
     contactLink: '문의하기',
     contactTitle: '문의하기',
@@ -481,6 +493,8 @@ export const TRANSLATIONS = {
     parentsSummary: '給家長與老師的說明（關於本應用）',
     parentsDescription:
       '免註冊、完全免費的兒童數學練習網頁應用，適合幼兒與國小低年級練習加減法、九九乘法與整除除法，並提供答錯題目的即時複習。',
+    guideLink: '數學學習指南',
+    aboutLink: '關於本站',
     privacyLink: '隱私權政策',
     contactLink: '聯絡我們',
     contactTitle: '聯絡我們',

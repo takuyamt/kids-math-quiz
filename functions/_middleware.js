@@ -66,11 +66,9 @@ export async function onRequest(context) {
   const normalized = pathname.toLowerCase().replace(/\/+$/, '');
   const segment = normalized.replace(/^\//, '');
   const meta = ROUTE_META[segment];
-  const isPrivacyRoute = normalized === '/privacy';
-  const isContactRoute = normalized === '/contact';
 
-  // 言語パスでも /privacy・/contact でもない通常ルート（/ など）はそのまま処理
-  if (!meta && !isPrivacyRoute && !isContactRoute) {
+  // 言語パス以外のルート（/, /guide/, /about/, /privacy/, /contact/ 等）は静的アセットをそのまま配信
+  if (!meta) {
     return context.next();
   }
 
