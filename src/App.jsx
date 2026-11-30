@@ -229,11 +229,32 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        {gameState === 'start' && (
-          <details className="parents-info">
-            <summary>{t.parentsSummary}</summary>
-            <p>{t.parentsDescription}</p>
-          </details>
+        {gameState !== 'quiz' && (
+          <section className="home-content" aria-label={t.parentsSummary}>
+            <h2 className="home-content-title">{t.parentsSummary}</h2>
+            <p className="home-content-desc">{t.parentsDescription}</p>
+            <div className="home-guide-links">
+              <a href="/guide/addition/" className="home-guide-card">
+                <strong>{t.modes.addition} (+)</strong>
+                <span>1〜10 / {t.guideLink}</span>
+              </a>
+              <a href="/guide/subtraction/" className="home-guide-card">
+                <strong>{t.modes.subtraction} (-)</strong>
+                <span>1〜10 / {t.guideLink}</span>
+              </a>
+              <a href="/guide/multiplication/" className="home-guide-card">
+                <strong>{t.modes.multiplication} (×)</strong>
+                <span>1×1〜9×9 / {t.guideLink}</span>
+              </a>
+              <a href="/guide/division/" className="home-guide-card">
+                <strong>{t.modes.division} (÷)</strong>
+                <span>1〜9 / {t.guideLink}</span>
+              </a>
+            </div>
+            <p className="home-roadmap-link">
+              <a href="/guide/roadmap/">{t.guideLink} &rarr;</a>
+            </p>
+          </section>
         )}
 
         <div className="footer-links">
